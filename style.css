@@ -1,0 +1,414 @@
+:root {
+    --primary: #124b33;       
+    --primary-light: #1f6b4b;
+    --primary-pale: #f2f7f4;
+    --accent: #d4af37;        
+    --accent-dark: #b8860b;
+    --error: #d93025;         
+    --bg-main: #fcfbf9;       
+    --text-main: #1a1a1a;
+    --text-muted: #5e6b63;
+    --border: #e0e6e2;
+    --border-soft: #f0f3f1;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* UTILITIES */
+  .fade-in { animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ══ PAGE 1: SPLIT LAYOUT (FORM) ══ */
+  .split-layout { display: flex; min-height: 100vh; }
+  .hero-panel {
+    flex: 1; background: linear-gradient(145deg, #0d3625 0%, var(--primary) 100%);
+    color: white; padding: 8vh 5vw; display: flex; flex-direction: column;
+    justify-content: center; position: relative; overflow: hidden;
+  }
+  .hero-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: radial-gradient(circle at 20% 150%, rgba(212, 175, 55, 0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% -20%, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 540px; margin: 0 auto; }
+  .pill-badge {
+    display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2); padding: 6px 16px; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; margin-bottom: 2rem; color: var(--accent);
+  }
+  .hero-panel h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem;
+  }
+  .hero-panel h1 span { color: var(--accent); font-style: italic; font-weight: 600; }
+  .hero-panel p { font-size: 1.1rem; color: rgba(255,255,255,0.85); margin-bottom: 2.5rem; max-width: 480px; }
+
+  .form-panel {
+    flex: 1.2; background: var(--bg-main); padding: 8vh 5vw;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .form-container { width: 100%; max-width: 520px; position: relative; }
+  .form-header { margin-bottom: 2rem; }
+  .form-header h2 { font-size: 1.75rem; color: var(--text-main); margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+  .form-header p { color: var(--text-muted); font-size: 1rem; }
+
+  /* Multi-step controls */
+  .progress-container { height: 6px; background: var(--border); border-radius: 10px; margin-bottom: 2.5rem; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--primary); width: 25%; transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  .step-counter { font-size: 0.85rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; display: block; }
+
+  .form-step { display: none; }
+  .form-step.active { display: block; animation: fadeIn 0.4s forwards; }
+
+  .step-buttons { display: flex; gap: 15px; margin-top: 30px; }
+  .btn {
+    padding: 16px 24px; border-radius: var(--radius); font-family: inherit; font-size: 1.05rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s ease;
+    display: flex; justify-content: center; align-items: center; flex: 1; border: none;
+  }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+  .btn-outline:hover { background: var(--border-soft); }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: #0d3625; }
+
+  .input-group {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 24px; margin-bottom: 20px; transition: 0.2s;
+  }
+  .input-group:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(18, 75, 51, 0.08); }
+  .input-group.error-state { border-color: var(--error); animation: shake 0.4s; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  label.field-label { display: block; font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; color: var(--text-main); }
+  .field-subtext { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; }
+
+  input[type="text"], select {
+    width: 100%; padding: 14px 16px; background: var(--bg-main); border: 1px solid var(--border);
+    border-radius: 8px; font-family: inherit; font-size: 0.95rem; color: var(--text-main);
+    outline: none; transition: 0.2s; appearance: none;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23124b33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+    background-size: 16px; padding-right: 40px; cursor: pointer;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--primary); background: #fff; }
+
+  .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .checkbox-label {
+    display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--border);
+    border-radius: 8px; background: var(--bg-main); cursor: pointer; transition: all 0.2s;
+    font-weight: 600; font-size: 0.9rem;
+  }
+  .checkbox-label input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .custom-box {
+    width: 22px; height: 22px; border: 2px solid var(--border); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    background: white; transition: 0.2s; flex-shrink: 0;
+  }
+  .custom-box svg {
+    width: 14px; height: 14px; fill: none; stroke: white; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.5); transition: 0.2s;
+  }
+  .checkbox-label input:checked ~ .custom-box { background: var(--primary); border-color: var(--primary); }
+  .checkbox-label input:checked ~ .custom-box svg { opacity: 1; transform: scale(1); }
+  .checkbox-label.active { background: var(--primary-pale); border-color: var(--primary); color: var(--primary); }
+
+  /* ══ PAGE 2: EBOOK PLAYBOOK LAYOUT ══ */
+  .results-layout { max-width: 680px; margin: 0 auto; padding: 40px 24px 120px; background: #fff; min-height: 100vh; }
+
+  .top-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 70px; padding-bottom: 20px; border-bottom: 2px solid #000;
+  }
+  .btn-nav {
+    background: transparent; border: none; cursor: pointer; font-weight: 700;
+    display: flex; gap: 6px; align-items: center; font-family: inherit;
+    color: var(--text-muted); font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .btn-nav:hover { color: var(--primary); }
+  .btn-download { color: var(--primary); font-weight: 800; }
+
+  /* ── Cover / Header ── */
+  .doc-header { margin-bottom: 70px; padding-bottom: 50px; border-bottom: 1px solid var(--border); }
+  .doc-meta {
+    font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--accent-dark); margin-bottom: 24px; display: block;
+  }
+  .doc-header h1 {
+    font-family: 'Playfair Display', serif; font-size: 4rem; line-height: 1.05;
+    margin-bottom: 24px; color: #000; font-weight: 900; letter-spacing: -1px;
+  }
+  .doc-header p {
+    font-size: 1.1rem; color: #444; max-width: 560px; line-height: 1.85;
+    font-weight: 500; padding-top: 20px; border-top: 3px solid var(--accent); display: inline-block;
+  }
+
+  /* ── Chapter Sections ── */
+  .doc-section { margin-bottom: 70px; }
+  .sec-number {
+    font-size: 0.7rem; font-weight: 900; color: var(--accent-dark);
+    letter-spacing: 4px; margin-bottom: 10px; display: block; text-transform: uppercase;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900;
+    color: #000; margin-bottom: 30px; letter-spacing: -0.5px;
+    padding-bottom: 16px; border-bottom: 3px solid var(--accent); display: inline-block;
+  }
+
+  /* ── Core Action (Primary Directives) ── */
+  .core-action-wrap {
+    margin: 0 0 45px; padding: 0 0 35px;
+    border-bottom: 1px solid var(--border); text-align: left;
+    page-break-inside: avoid !important; break-inside: avoid !important;
+  }
+  .core-action-wrap .label {
+    display: inline-block; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px;
+    color: #fff; background: var(--accent-dark); padding: 4px 12px; margin-bottom: 20px; font-weight: 800;
+  }
+  .core-action-wrap h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900;
+    color: #000; line-height: 1.25; margin-bottom: 12px; letter-spacing: -0.3px;
+  }
+  .core-action-wrap p { font-size: 1.05rem; color: #444; font-weight: 500; max-width: 100%; line-height: 1.8; margin: 0; }
+
+  /* ── Timeline ── */
+  .timeline-list { list-style: none; border-top: 1px solid var(--border); margin-top: 10px; }
+  .time-item {
+    display: flex; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--border-soft);
+    align-items: flex-start; page-break-inside: avoid; break-inside: avoid;
+  }
+  .time-name {
+    font-weight: 900; font-size: 0.72rem; width: 80px; flex-shrink: 0;
+    color: var(--accent-dark); text-transform: uppercase; letter-spacing: 2px; padding-top: 4px;
+  }
+  .time-detail { flex: 1; }
+  .time-tag { font-size: 1rem; font-weight: 800; color: #000; margin-bottom: 4px; display: block; }
+  .time-desc { font-size: 0.95rem; color: #555; line-height: 1.7; font-weight: 500; }
+
+  /* ── Playbook Content ── */
+  .playbook-content { font-size: 1.05rem; line-height: 1.8; color: #222; font-weight: 500; }
+  .playbook-content p { margin-bottom: 20px; font-size: 1.05rem; font-weight: 500; }
+  .playbook-content em { color: var(--primary); font-weight: 700; font-style: normal; }
+  .playbook-content strong { color: #000; font-weight: 800; }
+
+  /* ── Playbook Cards ── */
+  .playbook-card {
+    background: transparent; border: none; border-top: 1px solid var(--border);
+    padding: 28px 0 10px; margin-bottom: 8px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .playbook-card h4 {
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+    color: #000; margin-bottom: 10px; letter-spacing: -0.2px;
+  }
+  .playbook-card p.intro {
+    font-size: 1rem; color: #555; line-height: 1.75;
+    margin-bottom: 18px; font-weight: 500; font-style: italic;
+  }
+  .playbook-card ul { list-style: none; margin: 0 0 18px 0; padding: 0; }
+  .playbook-card li {
+    position: relative; padding: 10px 0; margin: 0;
+    font-size: 1rem; color: #222; line-height: 1.7; font-weight: 500;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .playbook-card li:last-child { border-bottom: none; }
+  .playbook-card li::before { display: none; }
+  .playbook-card li strong {
+    color: var(--primary); font-weight: 800; display: block;
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px;
+  }
+  .playbook-card p.outro {
+    font-size: 1rem; font-style: italic; color: var(--primary); font-weight: 600;
+    margin: 20px 0 0; line-height: 1.7; padding: 16px 20px;
+    background: var(--primary-pale); border-left: 3px solid var(--primary);
+  }
+
+  /* ── Footer ── */
+  .doc-footer {
+    margin-top: 60px; padding: 30px 0 40px;
+    border-top: 2px solid var(--border); text-align: center;
+    color: var(--text-muted); font-size: 0.9rem;
+    page-break-inside: avoid; break-inside: avoid; page-break-before: avoid;
+  }
+  .doc-footer p { margin: 6px 0; font-weight: 600; color: #333; }
+  .doc-footer a { color: var(--primary); text-decoration: none; font-weight: 700; transition: color 0.2s; }
+  .doc-footer a:hover { color: var(--primary-light); text-decoration: underline; }
+  .doc-footer .credit-label {
+    text-transform: uppercase; letter-spacing: 2px; font-size: 0.75rem;
+    font-weight: 800; color: var(--accent-dark); display: block; margin-bottom: 10px;
+  }
+
+  /* ══ PDF EXPORT OPTIMIZATIONS ══ */
+  .pdf-mode {
+    padding: 0 !important;
+    max-width: 100% !important;
+    background: #FFFFFF !important;
+    width: 794px !important;
+  }
+
+  /* Force semua text hitam */
+  .pdf-mode .doc-header h1, .pdf-mode .doc-meta, .pdf-mode .doc-header p,
+  .pdf-mode .core-action-wrap h3, .pdf-mode .core-action-wrap .label, .pdf-mode .core-action-wrap p,
+  .pdf-mode .sec-number, .pdf-mode .sec-title, .pdf-mode .time-name, .pdf-mode .time-tag, .pdf-mode .time-desc,
+  .pdf-mode .playbook-content p, .pdf-mode .playbook-content em,
+  .pdf-mode .playbook-card h4, .pdf-mode .playbook-card p.intro,
+  .pdf-mode .playbook-card li, .pdf-mode .playbook-card p.outro,
+  .pdf-mode .playbook-card li strong {
+    color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+  /* Warna kekal untuk elemen highlight */
+  .pdf-mode .core-action-wrap .label {
+    background: #b8860b !important; color: #ffffff !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pdf-mode .playbook-card p.outro {
+    background: #f2f7f4 !important; border-left: 3px solid #124b33 !important;
+    color: #124b33 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pdf-mode .doc-header p { border-top: 3px solid #d4af37 !important; }
+  .pdf-mode .sec-title { border-bottom: 3px solid #d4af37 !important; display: block !important; }
+  .pdf-mode .core-action-wrap {
+    border-bottom: 1px solid #e0e6e2 !important; text-align: left !important;
+    background: #f9faf9 !important; padding: 22px 26px !important;
+    margin: 12px 0 22px !important; border-radius: 6px !important;
+    border: 1px solid #e0e6e2 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+
+  /* Serif font untuk heading PDF */
+  .pdf-mode .doc-header h1,
+  .pdf-mode .core-action-wrap h3,
+  .pdf-mode .sec-title,
+  .pdf-mode .playbook-card h4 {
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-weight: 900 !important;
+  }
+
+  /* ── Page Break Rules ── */
+
+  /* Semua section utama jangan pecah */
+  .pdf-mode .doc-section,
+  .pdf-mode .core-action-wrap,
+  .pdf-mode .time-item,
+  .pdf-mode .playbook-card,
+  .pdf-mode .timeline-list {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Heading mesti stick dengan content bawahnya */
+  .pdf-mode .sec-title,
+  .pdf-mode .playbook-card h4,
+  .pdf-mode .core-action-wrap h3,
+  .pdf-mode .doc-header h1 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Setiap chapter baru mula dari page baru */
+  .pdf-mode .chapter-start {
+    page-break-before: always !important;
+    break-before: page !important;
+    padding-top: 24px !important;
+    margin-top: 0 !important;
+  }
+
+  /* chapter-start heading stick dengan content */
+  .pdf-mode .chapter-start .sec-title {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Semua heading jangan tinggal sorang bawah page */
+  .pdf-mode h2, .pdf-mode h3, .pdf-mode h4 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* List jangan terpisah dari heading */
+  .pdf-mode ul, .pdf-mode ol {
+    page-break-before: avoid !important;
+    break-before: avoid !important;
+  }
+
+  /* Paragraph orphans/widows control */
+  .pdf-mode p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Spacing kemas */
+  .pdf-mode .doc-section    { margin-bottom: 18px !important; }
+  .pdf-mode .doc-header     { margin-bottom: 28px !important; }
+  .pdf-mode .playbook-card  { margin-bottom: 12px !important; padding: 16px 0 !important; }
+  .pdf-mode #primaryDirectiveContainer { margin-bottom: 28px !important; }
+  .pdf-mode .timeline-list .time-item  { margin-bottom: 12px !important; }
+
+  /* Font size kecil untuk muat A4 */
+  .pdf-mode .doc-header h1       { font-size: 2.8rem !important; }
+  .pdf-mode .sec-title           { font-size: 1.7rem !important; }
+  .pdf-mode .core-action-wrap h3 { font-size: 1.5rem !important; }
+  .pdf-mode .playbook-card h4    { font-size: 1.15rem !important; }
+  .pdf-mode .playbook-content p,
+  .pdf-mode .playbook-card li,
+  .pdf-mode .playbook-card p.intro,
+  .pdf-mode .playbook-card p.outro { font-size: 0.92rem !important; line-height: 1.65 !important; }
+  .pdf-mode .time-tag  { font-size: 0.95rem !important; }
+  .pdf-mode .time-desc { font-size: 0.88rem !important; }
+
+  /* Off animations dalam PDF */
+  .pdf-mode .fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  /* Hide top nav dalam PDF */
+  .pdf-mode .top-nav { display: none !important; }
+
+  /* Footer dalam PDF */
+  .pdf-mode .doc-footer {
+    border-top: 2px solid #000000 !important; color: #333333 !important;
+    margin-top: 40px !important; padding: 25px 0 50px !important;
+    page-break-inside: avoid !important; break-inside: avoid !important;
+  }
+  .pdf-mode .doc-footer p,
+  .pdf-mode .doc-footer a  { color: #000000 !important; font-weight: 700 !important; }
+  .pdf-mode .credit-label  { color: #000000 !important; }
+
+  /* ══ RESPONSIVE ══ */
+  @media (max-width: 768px) {
+    .split-layout { flex-direction: column; }
+    .hero-panel { padding: 50px 24px; }
+    .form-panel { padding: 40px 24px; justify-content: flex-start; }
+    .doc-header h1 { font-size: 2.2rem; }
+    .time-item { flex-direction: column; gap: 5px; }
+    .time-name { width: auto; }
+    .step-buttons { flex-direction: column-reverse; }
+  }
