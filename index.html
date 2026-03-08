@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solat 9 To 5 — The Smart Prayer Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&display=swap" rel="stylesheet">
+
+<!-- ✅ FIXED: Guna CDN yang lebih stable -->
+<script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══ ERROR POPUP ══ -->
+<div class="overlay" id="errorPopup" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; justify-content:center; align-items:center;">
+  <div style="background:white; padding:30px; border-radius:12px; max-width:400px; text-align:center;">
+    <h3 style="margin-bottom:10px;">Missing Information</h3>
+    <p style="color:#5e6b63; margin-bottom:20px;">Please answer all questions in this step to proceed.</p>
+    <button onclick="document.getElementById('errorPopup').style.display='none'" style="width:100%; padding:14px; background:var(--primary); color:white; border:none; border-radius:8px; cursor:pointer; font-weight:bold;">Got it</button>
+  </div>
+</div>
+
+<!-- ══ PAGE 1: SETUP ══ -->
+<div id="view-setup" class="page active">
+  <div class="split-layout">
+    
+    <!-- LEFT: HERO -->
+    <div class="hero-panel">
+      <div class="hero-content fade-in">
+        <div class="pill-badge">For Muslim Office Workers</div>
+        <h1>You work 9 to 5. You can still <span>pray all 5.</span></h1>
+        <p>Answer 4 quick questions. Get a personal prayer plan built around your office hours, your job, and your real struggles.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT: MULTI-STEP FORM -->
+    <div class="form-panel" id="form-section">
+      <div class="form-container fade-in">
+        
+        <div class="form-header">
+          <span class="step-counter" id="stepIndicator">Step 1 of 4</span>
+          <h2 id="stepTitle">Let's build your prayer plan.</h2>
+          <p id="stepDesc">No judgment. Just honest answers so we can build something that actually works for you.</p>
+        </div>
+
+        <div class="progress-container"><div class="progress-fill" id="progressBar"></div></div>
+
+        <!-- 🔸 STEP 1: Basics 🔸 -->
+        <div class="form-step active" id="step-1">
+          <div class="input-group" id="grp-name">
+            <label class="field-label">What is your name?</label>
+            <input type="text" id="name" placeholder="e.g. Ahmad, Sarah..." oninput="removeError(this)">
+          </div>
+
+          <div class="input-group" id="grp-currentSolat">
+            <label class="field-label">How many prayers do you actually do in a day?</label>
+            <select id="currentSolat" onchange="removeError(this)">
+              <option value="">Be honest with yourself...</option>
+              <option value="0">0 — I need to start from scratch</option>
+              <option value="1">1 to 2 — I catch some but miss most</option>
+              <option value="3">3 to 4 — Getting there but still inconsistent</option>
+              <option value="5">All 5 — I pray but I'm always rushing or distracted</option>
+            </select>
+          </div>
+
+          <!-- CHECKBOX VERSION UNTUK MISSED PRAYERS -->
+          <div class="input-group" id="grp-missedSolat" style="margin-bottom: 10px;">
+            <label class="field-label">Which prayer do you miss most often?</label>
+            <span class="field-subtext">Pick all that apply. Be honest.</span>
+            <div class="checkbox-grid">
+              <label class="checkbox-label"><input type="checkbox" name="missedSolat" value="fajr" onchange="handleMissedSolat(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Fajr (Morning)</label>
+              <label class="checkbox-label"><input type="checkbox" name="missedSolat" value="dhuhr" onchange="handleMissedSolat(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Dhuhr (Midday)</label>
+              <label class="checkbox-label"><input type="checkbox" name="missedSolat" value="asr" onchange="handleMissedSolat(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Asr (Afternoon)</label>
+              <label class="checkbox-label"><input type="checkbox" name="missedSolat" value="maghrib" onchange="handleMissedSolat(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Maghrib (Dusk)</label>
+              <label class="checkbox-label"><input type="checkbox" name="missedSolat" value="isha" onchange="handleMissedSolat(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Isha (Night)</label>
+            </div>
+          </div>
+
+          <div class="step-buttons">
+            <button type="button" class="btn btn-primary" onclick="nextStep(1)">Next: Work Reality →</button>
+          </div>
+        </div>
+
+        <!-- 🔸 STEP 2: Environment 🔸 -->
+        <div class="form-step" id="step-2">
+          <div class="input-group" id="grp-workHours">
+            <label class="field-label">What are your usual office hours?</label>
+            <select id="workHours" onchange="removeError(this)">
+              <option value="">Pick your schedule...</option>
+              <option value="standard">Standard — 9am to 5pm</option>
+              <option value="early">Early 8am – 4pm / 5pm</option>
+              <option value="late">Late 10am – 6pm / 7pm</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="grp-jobNature">
+            <label class="field-label">How does your typical work day look?</label>
+            <select id="jobNature" onchange="removeError(this)">
+              <option value="">Describe your day...</option>
+              <option value="desk">Sitting at a desk most of the day</option>
+              <option value="meetings">Back-to-back meetings and calls</option>
+              <option value="mobile">Always moving — site visits, travel, fieldwork</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="grp-commute">
+            <label class="field-label">How do you get to work?</label>
+            <select id="commute" onchange="removeError(this)">
+              <option value="">Pick one...</option>
+              <option value="drive">Driving (Often stuck in traffic)</option>
+              <option value="transit">Public Transport (Train / Bus)</option>
+              <option value="short">Short distance (Less than 15 mins)</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="grp-musalla">
+            <label class="field-label">Is there a prayer room at your workplace?</label>
+            <select id="musalla" onchange="removeError(this)">
+              <option value="">Pick the closest answer...</option>
+              <option value="yes">Yes, there is a surau or prayer room</option>
+              <option value="far">Yes, but it is far — different floor or block</option>
+              <option value="shared">No surau — I use an empty meeting room</option>
+              <option value="no">No dedicated space at all</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="grp-culture">
+            <label class="field-label">What is your office culture like when it comes to prayer?</label>
+            <select id="culture" onchange="removeError(this)">
+              <option value="">Pick the closest one...</option>
+              <option value="supportive">Very supportive — most Muslim staff pray together</option>
+              <option value="neutral">Neutral — nobody stops me but I manage it myself</option>
+              <option value="strict">Strict — hard to leave my desk without questions</option>
+              <option value="solo">I am the only Muslim in the whole office</option>
+            </select>
+          </div>
+
+          <div class="step-buttons">
+            <button type="button" class="btn btn-outline" onclick="prevStep(2)">← Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Next: Inner Struggles →</button>
+          </div>
+        </div>
+
+        <!-- 🔸 STEP 3: Psychology 🔸 -->
+        <div class="form-step" id="step-3">
+          <div class="input-group" id="grp-internalStruggle">
+            <label class="field-label">What is your biggest personal reason for missing prayers?</label>
+            <span class="field-subtext">Pick the one that feels most true right now.</span>
+            <select id="internalStruggle" onchange="removeError(this)">
+              <option value="">Be honest with yourself...</option>
+              <option value="guilt">I feel too guilty to restart after missing so many</option>
+              <option value="consistency">I start well for a few days then lose it completely</option>
+              <option value="focus">I pray but my mind is fully somewhere else</option>
+              <option value="fatigue">I am too tired by the end of the day to do anything</option>
+              <option value="knowledge">I forgot some recitations and feel embarrassed to pray</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="grp-skipTrigger">
+            <label class="field-label">When do you usually end up skipping?</label>
+            <select id="skipTrigger" onchange="removeError(this)">
+              <option value="">When does it usually happen...</option>
+              <option value="stress">When I'm rushing a deadline or handling a work crisis</option>
+              <option value="social">When I'm with friends or colleagues who are not praying</option>
+              <option value="travel">Whenever I travel or my normal routine breaks</option>
+              <option value="weekend">On weekends when there is no structure at all</option>
+              <option value="home">The moment I get home and sit down on the couch</option>
+            </select>
+          </div>
+
+          <div class="input-group" id="grp-readiness">
+            <label class="field-label">How serious are you about changing this right now?</label>
+            <select id="readiness" onchange="removeError(this)">
+              <option value="">Be real with yourself...</option>
+              <option value="desperate">Very ready — I need a real plan, not motivation quotes</option>
+              <option value="trying">Trying — I want to but I need small, practical steps</option>
+              <option value="lost">Lost — I know I should but I feel disconnected right now</option>
+            </select>
+          </div>
+
+          <div class="step-buttons">
+            <button type="button" class="btn btn-outline" onclick="prevStep(3)">← Back</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Next: Final Frictions →</button>
+          </div>
+        </div>
+
+        <!-- 🔸 STEP 4: Checkboxes 🔸 -->
+        <div class="form-step" id="step-4">
+          <div class="input-group" id="grp-challenges" style="margin-bottom: 10px;">
+            <label class="field-label">What actually gets in the way for you at work?</label>
+            <span class="field-subtext">Tick everything that is a real problem for you.</span>
+            <div class="checkbox-grid">
+              <label class="checkbox-label"><input type="checkbox" value="rush" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>No time / Rushing</label>
+              <label class="checkbox-label"><input type="checkbox" value="time" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Too many meetings</label>
+              <label class="checkbox-label"><input type="checkbox" value="shy" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Shy to tell boss</label>
+              <label class="checkbox-label"><input type="checkbox" value="location" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>No private space</label>
+              <label class="checkbox-label"><input type="checkbox" value="wudhu" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Wudhu is hard</label>
+              <label class="checkbox-label"><input type="checkbox" value="fajr" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Can't wake up early</label>
+              <label class="checkbox-label"><input type="checkbox" value="relapse" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>I easily give up</label>
+              <label class="checkbox-label"><input type="checkbox" value="motivation" onchange="handleCheckbox(this)"><div class="custom-box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>Lazy & unmotivated</label>
+            </div>
+          </div>
+
+          <div class="step-buttons">
+            <button type="button" class="btn btn-outline" onclick="prevStep(4)">← Back</button>
+            <button type="button" class="btn btn-primary" onclick="generateStrategy()">Build & Download My Plan ↓</button>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PAGE 2: EDITORIAL RESULTS ══ -->
+<div id="view-results" class="page">
+  <div class="results-layout">
+    
+    <div class="top-nav fade-in">
+      <button class="btn-nav" onclick="showView('view-setup')">← Edit</button>
+      <button class="btn-nav btn-download" onclick="downloadPDF()">Save PDF ↓</button>
+    </div>
+
+    <div id="pdfContent">
+      
+      <!-- COVER PAGE: Title -->
+      <div class="doc-header fade-in">
+        <span class="doc-meta" id="resGreeting">Prepared for [Name]</span>
+        <h1 id="resTitle">The Protocol.</h1>
+        <p id="resMotivation"></p>
+      </div>
+
+      <!-- PRIMARY DIRECTIVES -->
+      <div id="primaryDirectiveContainer" style="margin-bottom: 60px;">
+        <!-- JS Inject -->
+      </div>
+
+      
+      <!-- CHAPTER 04: THE INNER WORK -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">The Inner Work</h2>
+        <div class="playbook-content" id="diagnosisCard">
+          <!-- JS Inject -->
+        </div>
+      </div>
+
+      <!-- CHAPTER 09: TACTICAL FRICTIONS -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">Tactical Frictions</h2>
+        <div id="tipsCardsContainer">
+          <!-- JS Inject -->
+        </div>
+      </div>
+
+      
+      <!-- CHAPTER 06: OFFICE ENVIRONMENT -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">Office Environment</h2>
+        <div id="cultureCard">
+          <!-- JS Inject -->
+        </div>
+      </div>
+
+      <!-- CHAPTER 07: ROLE & LOGISTICS -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">Role & Logistics</h2>
+        <div id="logisticsCard">
+          <!-- JS Inject -->
+        </div>
+      </div>
+
+      <!-- CHAPTER 05: THE DAILY RHYTHM -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">The Daily Rhythm</h2>
+        <ul class="timeline-list" id="solatTimes">
+          <!-- JS Inject -->
+        </ul>
+      </div>
+
+      
+      <!-- DYNAMIC SOLUTIONS (Fiqh, Wudhu, 5-Min) -->
+      <div id="dynamicSolutionsContainer"></div>
+
+      <!-- CHAPTER 08: SOCIAL SCRIPTS -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">Social Scripts</h2>
+        <div class="playbook-content" id="socialCard">
+          <!-- JS Inject -->
+        </div>
+      </div>
+
+      <!-- CHAPTER 10: 30-DAY CHALLENGE -->
+      <div class="doc-section chapter-start fade-in">
+        <span class="sec-number"></span>
+        <h2 class="sec-title">Your 30-Day Challenge</h2>
+        <div id="challenge30DayContainer">
+          <!-- JS Inject -->
+        </div>
+      </div>
+
+      <!-- FINAL DIRECTIVE -->
+      <div class="core-action-wrap chapter-start fade-in" id="finalDirectiveBox">
+        <span class="label">Final Directive</span>
+        <h3 id="resClosingHeadline"></h3>
+        <div id="resClosingSub" style="margin-top: 20px; font-size: 1.05rem; font-weight: 500; color: #444; line-height: 1.7; text-align: left;"></div>
+      </div>
+
+      <!-- Footer Credit -->
+      <div class="doc-footer fade-in">
+        <span class="credit-label">Made by</span>
+        <p><strong>Danial Muhamad</strong></p>
+        <p><a href="https://www.threads.net/@danialmuhamad" target="_blank" rel="noopener noreferrer">@danialmuhamad on Threads</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
